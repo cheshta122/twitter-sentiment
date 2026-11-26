@@ -26,3 +26,9 @@ Thumbs.db
 # Large model binaries / temporary files
 *.parquet
 scratch/
+
+# Local development server logs
+backend/run.log
+backend/run-error.log
+frontend/run.log
+frontend/run-error.log
