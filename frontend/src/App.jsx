@@ -135,7 +135,7 @@ export default function App() {
                 Batch Sentiment &amp; Topic Analytics
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
-                Filter and analyze large volumes of tweets by keyword, hashtag, or author across the 1.6M dataset records or live Twitter streams.
+                Filter and analyze public posts by keyword, hashtag, or author across the 1.6M dataset records or the Live API.
               </p>
             </div>
 
@@ -185,6 +185,10 @@ export default function App() {
                       {source === 'live' ? (
                         <>
                           <Radio size={10} className="text-rose-500 animate-pulse" /> Live X Stream
+                        </>
+                      ) : source === 'bluesky' ? (
+                        <>
+                          <Radio size={10} className="text-sky-500" /> Live API Results
                         </>
                       ) : (
                         <>

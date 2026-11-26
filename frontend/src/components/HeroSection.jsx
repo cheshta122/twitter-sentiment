@@ -40,7 +40,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
-            Classify context-aware polarity distributions, isolate nuanced sarcasm, and evaluate empirical performance against classical NLP baselines across 1.6M dataset records or live Twitter/X streams.
+            Classify context-aware polarity distributions, isolate nuanced sarcasm, and evaluate empirical performance against classical NLP baselines across 1.6M dataset records or live public posts.
           </p>
 
           {/* Architectural Telemetry Badges */}

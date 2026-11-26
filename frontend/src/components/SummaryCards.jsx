@@ -95,7 +95,7 @@ export default function SummaryCards({ summary }) {
         color="bg-blue-50 dark:bg-blue-950/40 text-brand-600 dark:text-cyan-400"
         borderColor="border-blue-100 dark:border-obsidian-800 hover:border-brand-300 dark:hover:border-obsidian-700"
         value={animatedTotal}
-        sub={summary.source === 'live_x' ? 'Live Twitter/X stream' : 'Local 1.6M dataset'}
+        sub={summary.source === 'live_x' ? 'Live X API' : summary.source === 'bluesky' ? 'Live API posts' : 'Local 1.6M dataset'}
         progressPct={100}
         barColor="bg-brand-500"
       />

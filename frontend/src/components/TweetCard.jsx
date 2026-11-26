@@ -15,6 +15,7 @@ import {
   TrendingDown,
   Minus,
   Radio,
+  Cloud,
   Database,
   Sparkles,
   RotateCcw,
@@ -116,6 +117,10 @@ export default function TweetCard({ tweet }) {
                     {source === 'live_x' ? (
                       <>
                         <Radio size={9} className="text-rose-500 animate-pulse" /> Live X
+                      </>
+                    ) : source === 'bluesky' ? (
+                      <>
+                        <Cloud size={9} className="text-sky-500" /> Live API
                       </>
                     ) : (
                       <>

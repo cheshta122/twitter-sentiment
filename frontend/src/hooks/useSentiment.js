@@ -85,6 +85,7 @@ export function useSentiment() {
     setLoading(true)
     setError(null)
     setErrorDetail(null)
+    setWcLoading(false)
 
     try {
       const data = await searchTweets({ query: query.trim(), searchBy, limit, source })
@@ -95,7 +96,7 @@ export function useSentiment() {
         summary: data.summary,
         keywords: data.keywords,
         hashtags: data.hashtags,
-        wordCloudImg: null,
+        wordCloudImg: data.wordcloud || null,
         query: query.trim(),
         searchBy,
         source,
@@ -104,7 +105,7 @@ export function useSentiment() {
       _pushHistory(query.trim(), searchBy, source)
 
       // Fetch word cloud asynchronously
-      if (data.tweets.length > 0) {
+      if (data.tweets.length > 0 && source !== 'bluesky') {
         setWcLoading(true)
         fetchWordCloud({ query: query.trim(), searchBy, limit: 200, source })
           .then(img => setSearchState(s => ({ ...s, wordCloudImg: img })))

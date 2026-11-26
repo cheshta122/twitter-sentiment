@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 from core.dataset import DatasetManager
 from services.sentiment_service import SentimentService
+from services.bluesky_service import BlueskyService, BlueskyServiceError
 from services.twitter_service import (
     TwitterService,
     TwitterServiceError,
@@ -65,7 +66,15 @@ def _execute_search(
     if not clean_q:
         raise HTTPException(status_code=400, detail="Search query cannot be empty.")
 
-    if source == "live":
+    if source == "bluesky":
+        try:
+            raw_tweets = BlueskyService.search_posts(clean_q, search_by=search_by, limit=limit)
+        except BlueskyServiceError as e:
+            raise HTTPException(
+                status_code=502,
+                detail={"error": "Bluesky search failed.", "message": str(e)},
+            ) from e
+    elif source == "live":
         try:
             raw_tweets = TwitterService.search_recent_tweets(clean_q, search_by=search_by, limit=limit)
         except TwitterConfigError as e:
@@ -140,17 +149,17 @@ def search_tweets(
     query: str = Query(..., description="Keyword, hashtag, or username to search"),
     search_by: str = Query("keyword", description="One of: keyword | hashtag | username"),
     limit: int = Query(100, ge=10, le=500, description="Max tweets to return"),
-    source: str = Query("local", description="Data source: 'local' (Local Dataset) or 'live' (Twitter/X API v2)"),
+    source: str = Query("local", description="Data source: 'local', 'live' (X API), or 'bluesky' (public Bluesky API)"),
 ):
     """
-    Search tweets using either the Local Dataset or Live Twitter/X API v2.
+    Search posts using the Local Dataset, Live X API v2, or public Bluesky API.
     Runs context-aware sentiment inference and sarcasm detection on all returned posts.
     """
     if search_by not in ("keyword", "hashtag", "username"):
         raise HTTPException(status_code=422, detail="search_by must be one of: keyword, hashtag, username")
 
-    if source not in ("local", "live"):
-        raise HTTPException(status_code=422, detail="source must be either 'local' or 'live'")
+    if source not in ("local", "live", "bluesky"):
+        raise HTTPException(status_code=422, detail="source must be one of: local, live, bluesky")
 
     tweets = _execute_search(query, search_by, limit, source)
     summary = compute_summary(tweets)
@@ -165,6 +174,7 @@ def search_tweets(
         "summary": summary,
         "keywords": keywords,
         "hashtags": hashtags,
+        "wordcloud": generate_wordcloud(tweets) if source == "bluesky" else None,
     }
 
 

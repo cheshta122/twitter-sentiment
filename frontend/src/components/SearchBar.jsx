@@ -2,7 +2,7 @@
  * components/SearchBar.jsx
  * Interactive Analysis Console:
  * - Morphing search mode pill tabs
- * - Live radio indicator for Twitter/X stream
+ * - Live radio indicator for public social posts
  * - Sample count selector
  * - Clean, responsive controls with keyboard shortcuts
  * Strictly emoji-free.
@@ -16,7 +16,7 @@ import {
   AlignLeft,
   Loader2,
   Database,
-  Radio,
+  Cloud,
   AlertTriangle,
   ArrowRight,
   X,
@@ -54,15 +54,17 @@ export default function SearchBar({
   }
 
   const handleHistorySelect = (h) => {
+    const historySource = h.source === 'live' ? 'bluesky' : (h.source || 'local')
     setQuery(h.query)
     setSearchBy(h.searchBy || 'keyword')
-    if (h.source) setSource(h.source)
+    setSource(historySource)
+    if (historySource === 'bluesky') setLimit(current => Math.min(current, 100))
     setShowHistory(false)
     onSearch({
       query: h.query,
       searchBy: h.searchBy || 'keyword',
       limit,
-      source: h.source || 'local',
+      source: historySource,
     })
   }
 
@@ -72,6 +74,11 @@ export default function SearchBar({
     if (query.trim()) {
       onSearch({ query: query.trim(), searchBy, limit, source: 'local' })
     }
+  }
+
+  const handleSelectSource = (nextSource) => {
+    setSource(nextSource)
+    if (nextSource === 'bluesky') setLimit(current => Math.min(current, 100))
   }
 
   return (
@@ -108,7 +115,7 @@ export default function SearchBar({
         <div className="flex bg-slate-100/90 dark:bg-obsidian-900/90 p-1 rounded-xl border border-slate-200/80 dark:border-obsidian-800 backdrop-blur-md">
           <button
             type="button"
-            onClick={() => setSource('local')}
+            onClick={() => handleSelectSource('local')}
             className={clsx(
               'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 select-none',
               source === 'local'
@@ -124,19 +131,16 @@ export default function SearchBar({
           </button>
           <button
             type="button"
-            onClick={() => setSource('live')}
+            onClick={() => handleSelectSource('bluesky')}
             className={clsx(
               'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 select-none',
-              source === 'live'
+              source === 'bluesky'
                 ? 'bg-white dark:bg-obsidian-800 text-slate-950 dark:text-white shadow-sm border border-slate-200/50 dark:border-obsidian-700'
                 : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             )}
           >
-            <Radio
-              size={13}
-              className={source === 'live' ? 'text-rose-500 animate-pulse' : 'text-slate-400'}
-            />
-            <span>Live X API</span>
+            <Cloud size={13} className={source === 'bluesky' ? 'text-sky-500' : 'text-slate-400'} />
+            <span>Live API</span>
           </button>
         </div>
       </div>
@@ -204,7 +208,7 @@ export default function SearchBar({
                     <div className="flex items-center gap-1.5 shrink-0 text-[10px] font-mono text-slate-400">
                       <span className="capitalize">{h.searchBy}</span>
                       <span>&bull;</span>
-                      <span className="uppercase">{h.source || 'local'}</span>
+                      <span className="uppercase">{h.source === 'bluesky' ? 'Live API' : h.source === 'live' ? 'Live X' : h.source || 'local'}</span>
                     </div>
                   </button>
                 </li>
@@ -223,7 +227,7 @@ export default function SearchBar({
                        focus:outline-none focus:ring-2 focus:ring-brand-500/40 dark:focus:ring-cyan-500/40 cursor-pointer shadow-sm"
             disabled={loading}
           >
-            {LIMIT_OPTIONS.map((n) => (
+            {LIMIT_OPTIONS.filter((n) => source !== 'bluesky' || n <= 100).map((n) => (
               <option key={n} value={n}>
                 {n} posts
               </option>
@@ -244,10 +248,10 @@ export default function SearchBar({
       </form>
 
       {/* Live stream status or warning */}
-      {source === 'live' && !errorDetail && (
+      {source === 'bluesky' && !errorDetail && (
         <div className="flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500 px-1 text-left font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-          <span>Stream targeting Twitter/X API v2 search endpoint. Rate limits apply.</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+          <span>Live API uses Bluesky public-post search; X posts require X API credits.</span>
         </div>
       )}
 

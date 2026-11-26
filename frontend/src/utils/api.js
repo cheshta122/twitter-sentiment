@@ -50,7 +50,7 @@ export async function checkBackendHealth() {
 }
 
 /**
- * Search tweets (supports both Local Dataset and Live Twitter/X API v2).
+ * Search public posts (supports Local Dataset, X API v2, and Bluesky public search).
  */
 export async function searchTweets({ query, searchBy = 'keyword', limit = 100, source = 'local' }) {
   const { data } = await client.get('/search', {

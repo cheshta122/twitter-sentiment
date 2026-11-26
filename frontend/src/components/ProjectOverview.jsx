@@ -60,7 +60,7 @@ export default function ProjectOverview({ onNavigate }) {
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              A production-grade NLP platform classifying context-aware polarity distributions, isolating nuanced social media sarcasm, and providing explainable feature attribution across 1.6M corpus records and live Twitter/X streams.
+              A production-grade NLP platform classifying context-aware polarity distributions, isolating nuanced social media sarcasm, and providing explainable feature attribution across 1.6M corpus records and live public posts.
             </p>
 
             {/* Core Capability Telemetry Badges */}
