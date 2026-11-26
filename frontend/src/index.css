@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #F8FAFC;
+    --text-primary: #0F172A;
+  }
+
+  .dark {
+    --bg-page: #040711;
+    --text-primary: #F8FAFC;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500/25 selection:text-brand-600 dark:selection:text-brand-300;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: hidden;
+  }
+
+  /* Sleek modern scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-obsidian-800 rounded-full hover:bg-slate-400 dark:hover:bg-obsidian-750 transition-colors;
+  }
+}
+
+@layer components {
+  /* Clean, premium card surface - no excessive neon */
+  .card {
+    @apply bg-white dark:bg-obsidian-900/90 rounded-2xl border border-slate-200/80 dark:border-obsidian-800 p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:border-slate-300 dark:hover:border-obsidian-750 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.6)];
+  }
+
+  /* Glass panels for navigation and floating controls */
+  .glass-panel {
+    @apply bg-white/80 dark:bg-obsidian-900/80 backdrop-blur-xl border border-slate-200/80 dark:border-obsidian-800;
+  }
+
+  /* 3D Flip Flash Card Mechanics */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Aurora Ambient Glow (used only in Hero & signature spots) */
+  .aurora-bg {
+    background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.12) 30%, rgba(6, 182, 212, 0.08) 60%, transparent 80%);
+  }
+
+  .dark .aurora-bg {
+    background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.18) 35%, rgba(6, 182, 212, 0.12) 65%, transparent 85%);
+  }
+}

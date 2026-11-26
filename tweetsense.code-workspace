@@ -1,0 +1,41 @@
+{
+  "folders": [
+    { "name": "Root", "path": "." },
+    { "name": "Backend", "path": "backend" },
+    { "name": "Frontend", "path": "frontend" }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:Backend}/venv/bin/python",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "[python]": { "editor.tabSize": 4 },
+    "tailwindCSS.includeLanguages": { "javascript": "javascript", "jsx": "javascriptreact" }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "bradlc.vscode-tailwindcss",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Backend",
+        "type": "shell",
+        "command": "cd backend && venv/bin/python main.py",
+        "group": "build",
+        "presentation": { "panel": "new" }
+      },
+      {
+        "label": "Start Frontend",
+        "type": "shell",
+        "command": "cd frontend && npm run dev",
+        "group": "build",
+        "presentation": { "panel": "new" }
+      }
+    ]
+  }
+}
